@@ -11,7 +11,7 @@ Deutschsprachige Webseite, die Weine, Spezialitäten und die Region Burgund in D
 
 ## Stand (23. Dezember 2026)
 
-- Die Seite besteht aus getrennten Dateien ohne Framework und ohne Build. Sie braucht einen Webserver, weil sie die Inhalte aus `seite/daten/` nachlädt. Per Doppelklick geht nur `vorschau.html`. Repository: `Charlesjouanique/meinburgund`. Cloudflare Workers veröffentlicht jeden Push auf `main` unter https://meinburgund.charlesjouanique.workers.dev. Charles hat am 23. Dezember 2026 entschieden, dass sie ohne Passwort für alle mit der Adresse offen ist, um Rückmeldungen zu sammeln. Auch das Repository ist öffentlich.
+- Die Seite besteht aus getrennten Dateien ohne Framework und ohne Build. Sie braucht einen Webserver, weil sie die Inhalte aus `seite/daten/` nachlädt. Per Doppelklick geht nur `vorschau.html`. Repository: `Charlesjouanique/meinburgund`. GitHub Pages veröffentlicht jeden Push auf `main` unter https://charlesjouanique.github.io/meinburgund/ (Ablauf in `.github/workflows/pages.yml`). Die Cloudflare-Adresse meinburgund.charlesjouanique.workers.dev verlangt noch eine Anmeldung und wird nicht genutzt. Charles hat am 23. Dezember 2026 entschieden, dass sie ohne Passwort für alle mit der Adresse offen ist, um Rückmeldungen zu sammeln. Auch das Repository ist öffentlich.
 - Schriften (EB Garamond 500, Source Sans 3 400/500/700) liegen in `seite/schriften/`. Keine Google-Server einbinden.
 - Navigation per URL-Hash, Auswahl wird unter `burgund1` in localStorage gespeichert.
 
@@ -22,7 +22,7 @@ Deutschsprachige Webseite, die Weine, Spezialitäten und die Region Burgund in D
 | `seite/app.js` | Programm |
 | `seite/style.css`, `seite/schriften/` | Gestaltung und Schriften |
 | `seite/daten/*.json` | Alle Inhalte |
-| `wrangler.jsonc` | Einstellungen für das Hosting bei Cloudflare |
+| `wrangler.jsonc` | Einstellungen für Cloudflare, derzeit ungenutzt |
 | `werkzeug/vorschau.py` | Baut `vorschau.html`, die ganze Seite in einer Datei (nicht im Repository) |
 | `vorlagen/` | Zwei frühere Prototypen, nur lokal bei Charles, nicht im Repository (siehe Regeln) |
 
@@ -60,7 +60,7 @@ Farben: `w` weiß, `r` rot, `o` rosé, `s` Schaumwein. Profil: [Frische, Körper
 
 - `rang()` bewertet Weine nach festen Regeln, `regel()` schreibt daraus den Text. Das läuft ohne KI und muss als Rückfallebene erhalten bleiben.
 - Die KI-Variante in `frage()` nutzt `window.claude`. Das gibt es nur innerhalb von Claude, auf der veröffentlichten Seite läuft deshalb immer die Regel-Variante.
-- Echte KI braucht eine kleine Serverfunktion, die den API-Schlüssel geheim hält, dazu Anfragelimit und Kostenobergrenze. Cloudflare Workers kann solche Funktionen ausführen. Schlüssel nie in Browsercode oder Repository.
+- Echte KI braucht eine kleine Serverfunktion, die den API-Schlüssel geheim hält, dazu Anfragelimit und Kostenobergrenze. GitHub Pages kann das nicht, Cloudflare Workers schon. Schlüssel nie in Browsercode oder Repository.
 - Bewährt: Die Regeln treffen eine Vorauswahl von bis zu 45 Weinen, die KI wählt nur daraus. Antworten werden gegen die IDs geprüft. Der Prompt steht in `frage()`.
 
 ## Gestaltung
