@@ -11,20 +11,22 @@ Deutschsprachige Webseite, die Weine, Spezialitäten und die Region Burgund in D
 
 ## Stand (23. Dezember 2026)
 
-- Die Seite besteht aus getrennten Dateien ohne Framework und ohne Build. Sie braucht einen Webserver, weil sie die Inhalte aus `daten/` nachlädt. Per Doppelklick geht nur `vorschau.html`. Repository: `Charlesjouanique/meinburgund`. Am 23. Dezember 2026 war GitHub Pages dort nicht eingeschaltet, die Seite ist also nicht veröffentlicht.
-- Schriften (EB Garamond 500, Source Sans 3 400/500/700) liegen in `schriften/`. Keine Google-Server einbinden.
+- Die Seite besteht aus getrennten Dateien ohne Framework und ohne Build. Sie braucht einen Webserver, weil sie die Inhalte aus `seite/daten/` nachlädt. Per Doppelklick geht nur `vorschau.html`. Repository: `Charlesjouanique/meinburgund`. Am 23. Dezember 2026 war GitHub Pages dort nicht eingeschaltet, die Seite ist also nicht veröffentlicht.
+- Schriften (EB Garamond 500, Source Sans 3 400/500/700) liegen in `seite/schriften/`. Keine Google-Server einbinden.
 - Navigation per URL-Hash, Auswahl wird unter `burgund1` in localStorage gespeichert.
 
 | Pfad | Inhalt |
 |---|---|
-| `index.html` | Grundgerüst mit Fußzeile |
-| `app.js` | Programm |
-| `style.css`, `schriften/` | Gestaltung und Schriften |
-| `daten/*.json` | Alle Inhalte |
+| `seite/` | Alles, was Besucher laden können. Nichts Internes hier ablegen |
+| `seite/index.html` | Grundgerüst mit Fußzeile |
+| `seite/app.js` | Programm |
+| `seite/style.css`, `seite/schriften/` | Gestaltung und Schriften |
+| `seite/daten/*.json` | Alle Inhalte |
+| `wrangler.jsonc` | Einstellungen für das Hosting bei Cloudflare, noch nicht verbunden |
 | `werkzeug/vorschau.py` | Baut `vorschau.html`, die ganze Seite in einer Datei (nicht im Repository) |
 | `vorlagen/` | Zwei frühere Prototypen, nur lokal bei Charles, nicht im Repository (siehe Regeln) |
 
-Inhalte nur in den JSON-Dateien pflegen. Lokal ansehen: `python3 -m http.server` im Hauptordner starten und `http://localhost:8000` öffnen. Für Charles: `python3 werkzeug/vorschau.py` ausführen und ihm `vorschau.html` geben.
+Inhalte nur in den JSON-Dateien pflegen. Lokal ansehen: `python3 -m http.server -d seite` im Hauptordner starten und `http://localhost:8000` öffnen. Für Charles: `python3 werkzeug/vorschau.py` ausführen und ihm `vorschau.html` geben.
 
 ## Bereiche
 
@@ -78,7 +80,7 @@ Farben: `w` weiß, `r` rot, `o` rosé, `s` Schaumwein. Profil: [Frische, Körper
 - Impressum und Datenschutzerklärung fehlen. Angaben von Charles erfragen, nichts erfinden.
 - Winzertexte, Geschmacksprofile, Aussprache und Trinkfenster sind fachlich ungeprüft. Nicht als geprüft darstellen.
 - 92 von 190 Winzern haben keinen Text, 27 keinen Ort. Chablis (20), Côte Chalonnaise (24) und Mâconnais (28 Weine) sind dünn vertreten.
-- Keine Auszeichnungen, Preise oder Fakten über Winzer erfinden. Neue Fakten mit Quelle in `daten/quellen.json`.
+- Keine Auszeichnungen, Preise oder Fakten über Winzer erfinden. Neue Fakten mit Quelle in `seite/daten/quellen.json`.
 - Verkauf ist nicht vorgesehen. GitHub Pages erlaubt keinen Onlineshop.
 
 ## Ideen für den Ausbau

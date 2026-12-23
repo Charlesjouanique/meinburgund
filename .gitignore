@@ -4,3 +4,4 @@ vorlagen/
 node_modules/
 .DS_Store
 vorschau.html
+.wrangler

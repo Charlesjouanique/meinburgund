@@ -1,0 +1,6 @@
+{
+  // Hosting bei Cloudflare Workers. Der Name muss mit dem Projektnamen bei Cloudflare übereinstimmen.
+  "name": "meinburgund",
+  "compatibility_date": "2026-12-23",
+  "assets": { "directory": "./seite" },
+}

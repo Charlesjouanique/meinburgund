@@ -9,10 +9,11 @@ import re
 from pathlib import Path
 
 ORDNER = Path(__file__).resolve().parent.parent
+SEITE = ORDNER / "seite"
 
 
 def lies(name):
-    return (ORDNER / name).read_text(encoding="utf-8")
+    return (SEITE / name).read_text(encoding="utf-8")
 
 
 def ersetze(text, alt, neu):
@@ -22,12 +23,12 @@ def ersetze(text, alt, neu):
 
 
 def schrift(treffer):
-    daten = base64.b64encode((ORDNER / treffer[1]).read_bytes()).decode()
+    daten = base64.b64encode((SEITE / treffer[1]).read_bytes()).decode()
     return f"url(data:font/woff2;base64,{daten})"
 
 
 css = re.sub(r"""url\(['"]?(schriften/[^'")]+)['"]?\)""", schrift, lies("style.css"))
-daten = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((ORDNER / "daten").glob("*.json"))}
+daten = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((SEITE / "daten").glob("*.json"))}
 # "</" maskieren, damit kein Text das Skript vorzeitig beendet
 inhalt = json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
