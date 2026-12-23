@@ -11,7 +11,7 @@ Deutschsprachige Webseite, die Weine, Spezialitäten und die Region Burgund in D
 
 ## Stand (23. Dezember 2026)
 
-- Die Seite besteht aus getrennten Dateien ohne Framework und ohne Build. Sie braucht einen Webserver, weil sie die Inhalte aus `seite/daten/` nachlädt. Per Doppelklick geht nur `vorschau.html`. Repository: `Charlesjouanique/meinburgund`. Cloudflare Workers veröffentlicht jeden Push auf `main` unter https://meinburgund.charlesjouanique.workers.dev. Die Seite ist nur für eingeladene Bekannte gedacht, `tor.js` fragt vor jeder Datei nach einem gemeinsamen Passwort. Das Repository selbst ist öffentlich, das Passwort darf dort nie stehen.
+- Die Seite besteht aus getrennten Dateien ohne Framework und ohne Build. Sie braucht einen Webserver, weil sie die Inhalte aus `seite/daten/` nachlädt. Per Doppelklick geht nur `vorschau.html`. Repository: `Charlesjouanique/meinburgund`. Cloudflare Workers veröffentlicht jeden Push auf `main` unter https://meinburgund.charlesjouanique.workers.dev. Charles hat am 23. Dezember 2026 entschieden, dass sie ohne Passwort für alle mit der Adresse offen ist, um Rückmeldungen zu sammeln. Auch das Repository ist öffentlich.
 - Schriften (EB Garamond 500, Source Sans 3 400/500/700) liegen in `seite/schriften/`. Keine Google-Server einbinden.
 - Navigation per URL-Hash, Auswahl wird unter `burgund1` in localStorage gespeichert.
 
@@ -23,7 +23,6 @@ Deutschsprachige Webseite, die Weine, Spezialitäten und die Region Burgund in D
 | `seite/style.css`, `seite/schriften/` | Gestaltung und Schriften |
 | `seite/daten/*.json` | Alle Inhalte |
 | `wrangler.jsonc` | Einstellungen für das Hosting bei Cloudflare |
-| `tor.js` | Passwortschutz, läuft bei Cloudflare. Enthält nur einen Prüfwert |
 | `werkzeug/vorschau.py` | Baut `vorschau.html`, die ganze Seite in einer Datei (nicht im Repository) |
 | `vorlagen/` | Zwei frühere Prototypen, nur lokal bei Charles, nicht im Repository (siehe Regeln) |
 
