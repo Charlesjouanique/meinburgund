@@ -11,19 +11,20 @@ Deutschsprachige Webseite, die Weine, Spezialitäten und die Region Burgund in D
 
 ## Stand (23. Dezember 2026)
 
-- Die Seite ist eine einzige `index.html` ohne Framework und ohne Build. Repository: `Charlesjouanique/meinburgund`. Am 23. Dezember 2026 war GitHub Pages dort nicht eingeschaltet, die Seite ist also nicht veröffentlicht.
-- Schriften (EB Garamond 500, Source Sans 3 400/500/700) sind als Base64 eingebettet. Keine Google-Server einbinden.
+- Die Seite besteht aus getrennten Dateien ohne Framework und ohne Build. Sie braucht einen Webserver, weil sie die Inhalte aus `daten/` nachlädt. Per Doppelklick geht nur `vorschau.html`. Repository: `Charlesjouanique/meinburgund`. Am 23. Dezember 2026 war GitHub Pages dort nicht eingeschaltet, die Seite ist also nicht veröffentlicht.
+- Schriften (EB Garamond 500, Source Sans 3 400/500/700) liegen in `schriften/`. Keine Google-Server einbinden.
 - Navigation per URL-Hash, Auswahl wird unter `burgund1` in localStorage gespeichert.
 
 | Pfad | Inhalt |
 |---|---|
-| `index.html` | Vollständige, lauffähige Seite |
-| `daten/*.json` | Alle Inhalte, unverändert aus der Seite gelöst |
-| `quelle/app.js` | Programmlogik ohne Daten, nur zum Lesen. So nicht lauffähig |
-| `quelle/style.css` | Styles ohne Schriften |
+| `index.html` | Grundgerüst mit Fußzeile |
+| `app.js` | Programm |
+| `style.css`, `schriften/` | Gestaltung und Schriften |
+| `daten/*.json` | Alle Inhalte |
+| `werkzeug/vorschau.py` | Baut `vorschau.html`, die ganze Seite in einer Datei (nicht im Repository) |
 | `vorlagen/` | Zwei frühere Prototypen, nur lokal bei Charles, nicht im Repository (siehe Regeln) |
 
-`index.html` ist die Wahrheit, bis der Umbau auf getrennte Dateien erfolgt ist. Danach nur noch die JSON-Dateien pflegen.
+Inhalte nur in den JSON-Dateien pflegen. Lokal ansehen: `python3 -m http.server` im Hauptordner starten und `http://localhost:8000` öffnen. Für Charles: `python3 werkzeug/vorschau.py` ausführen und ihm `vorschau.html` geben.
 
 ## Bereiche
 
@@ -85,7 +86,7 @@ Farben: `w` weiß, `r` rot, `o` rosé, `s` Schaumwein. Profil: [Frische, Körper
 Vorschläge, noch nicht entschieden. Reihenfolge mit Charles klären.
 
 1. Rechtliches und Fußzeile in Ordnung bringen
-2. Daten, Logik und Styles trennen, damit die Seite wachsen kann
+2. Daten, Logik und Styles trennen, damit die Seite wachsen kann (erledigt)
 3. Eigene Adressen je Wein, Winzer und Appellation statt Hash, damit Google sie findet
 4. Neue Bereiche für Spezialitäten, Rezepte und Reiseziele
 5. Echter KI-Sommelier über eine Serverfunktion
