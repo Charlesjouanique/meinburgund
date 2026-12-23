@@ -853,9 +853,9 @@ X.winzer = () => {
   app.innerHTML =
     kopf(
       'Winzer und Häuser',
-      `${D.winzer.length} Namen von Chablis bis ins Mâconnais, mit Sitz, kurzem Porträt und ihren Weinen.`,
+      `${D.winzer.length} Namen von Chablis bis ins Mâconnais, mit Sitz und, soweit erfasst, mit Porträt und Weinen.`,
     ) +
-    `<section class="band"><div class="in"><div class="flt"><div><label for="zs">Suche</label><input type="search" id="zs" placeholder="Name" value="${esc(S.zf.s || '')}"></div><div><label for="z-o">Ort</label><select id="z-o"><option value="">alle</option>${opt(orte, S.zf.o)}</select></div><div><label for="z-v">Weine aus</label><select id="z-v"><option value="">alle Gebiete</option>${opt(V, S.zf.v, vn)}</select></div><div><label for="z-m">Auszeichnung</label><select id="z-m"><option value="">alle</option>${opt(['3', '2', '1', 'A'], S.zf.m, (m) => MI[m])}</select></div></div><p id="zn" class="hint" role="status"></p><div id="zl"></div></div></section>`;
+    `<section class="band"><div class="in"><div class="flt"><div><label for="zs">Suche</label><input type="search" id="zs" placeholder="Name" value="${esc(S.zf.s || '')}"></div><div><label for="z-o">Ort</label><select id="z-o"><option value="">alle</option>${opt(orte, S.zf.o)}</select></div><div><label for="z-v">Gebiet</label><select id="z-v"><option value="">alle Gebiete</option>${opt(V, S.zf.v, vn)}</select></div><div><label for="z-m">Auszeichnung</label><select id="z-m"><option value="">alle</option>${opt(['3', '2', '1', 'A'], S.zf.m, (m) => MI[m])}</select></div></div><p id="zn" class="hint" role="status"></p><div id="zl"></div></div></section>`;
   const z = () => {
     const f = S.zf,
       l = D.winzer.filter(
@@ -863,7 +863,7 @@ X.winzer = () => {
           (!f.s || flat(x.n).includes(flat(f.s))) &&
           (!f.o || x.o === f.o) &&
           (!f.m || x.m === f.m) &&
-          (!f.v || x.w.some((w) => w.v === f.v)),
+          (!f.v || x.v === f.v || x.w.some((w) => w.v === f.v)),
       ),
       g = {};
     for (const x of l) (g[x.s] ??= []).push(x);
@@ -873,7 +873,7 @@ X.winzer = () => {
     $('zl').innerHTML = Object.entries(g)
       .map(
         ([b, x]) =>
-          `<h2 style="margin:26px 0 8px">${esc(b)}</h2><ul class="list grid">${x.map((y) => `<li><a href="#winzer-${y.id}"><b>${esc(y.n)}</b><span>${y.w.length} ${y.w.length === 1 ? 'Wein' : 'Weine'}</span><span style="grid-column:1/-1">${esc([y.o || vn(y.w[0].v), y.m && MI[y.m]].filter(Boolean).join(', '))}</span></a></li>`).join('')}</ul>`,
+          `<h2 style="margin:26px 0 8px">${esc(b)}</h2><ul class="list grid">${x.map((y) => `<li><a href="#winzer-${y.id}"><b>${esc(y.n)}</b><span>${y.w.length ? y.w.length + (y.w.length === 1 ? ' Wein' : ' Weine') : ''}</span><span style="grid-column:1/-1">${esc([y.o || vn(y.v || y.w[0].v), y.m && MI[y.m]].filter(Boolean).join(', '))}</span></a></li>`).join('')}</ul>`,
       )
       .join('');
     save();
@@ -894,10 +894,17 @@ X.w1 = (z) => {
     ap = uniq(l.map((w) => w.a)),
     p = l.map((w) => w.p),
     n = D.winzer.filter((x) => x.o && x.o === z.o && x !== z),
-    fa = uniq(l.map((w) => farbe[w.c]));
+    fa = uniq(l.map((w) => farbe[w.c])),
+    mit = l.length
+      ? `<p>Im Verzeichnis ${l.length === 1 ? 'steht ein Wein' : 'stehen ' + l.length + ' Weine'}, Richtpreis ab ${eur(Math.min(...p))}, Farbe: ${esc(fa.join(' und '))}.</p><p>Herkunft: ${ap.map(aLink).join(', ')}</p><h2 style="margin:28px 0 10px">Weine</h2>${wList(l)}`
+      : '',
+    ohne = `<p>Von diesem Winzer sind hier noch keine Weine erfasst.</p>${z.a ? `<p>Weine unter anderem aus: ${z.a.map(aLink).join(', ')}</p>` : ''}`,
+    quelle = z.q
+      ? `<p class="hint" style="margin-top:14px">Quelle: ${z.q.map((q) => `<a href="${esc(q[1])}" target="_blank" rel="noopener">${esc(q[0])}</a>`).join(', ')}</p>`
+      : '';
   app.innerHTML =
     kopf(esc(z.n), esc([z.o, z.m && MI[z.m]].filter(Boolean).join(', '))) +
-    `<section class="band"><div class="in"><a class="back" href="#winzer">Alle Winzer</a>${z.t ? `<p style="font-size:18px">${esc(z.t)}</p>` : ''}<p>Im Verzeichnis ${l.length === 1 ? 'steht ein Wein' : 'stehen ' + l.length + ' Weine'}, Richtpreis ab ${eur(Math.min(...p))}, Farbe: ${esc(fa.join(' und '))}.</p><p>Herkunft: ${ap.map(aLink).join(', ')}</p><h2 style="margin:28px 0 10px">Weine</h2>${wList(l)}${n.length ? `<h2 style="margin:34px 0 10px">Auch in ${esc(z.o)}</h2><p>${n.map((x) => zLink(x.n)).join(', ')}</p>` : ''}</div></section>`;
+    `<section class="band"><div class="in"><a class="back" href="#winzer">Alle Winzer</a>${z.t ? `<p style="font-size:18px">${esc(z.t)}</p>` : ''}${l.length ? mit : ohne}${quelle}${n.length ? `<h2 style="margin:34px 0 10px">Auch in ${esc(z.o)}</h2><p>${n.map((x) => zLink(x.n)).join(', ')}</p>` : ''}</div></section>`;
 };
 X.wein1 = (w) => {
   const a = AN.get(w.a),

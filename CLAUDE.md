@@ -34,7 +34,7 @@ Inhalte nur in den JSON-Dateien pflegen. Lokal ansehen: `python3 -m http.server 
 |---|---|
 | `#start` | Gerichtsuche, „Was trinkst du sonst gern?“, fünf Gebiete mit Karte, Einstiegsfragen |
 | `#sommelier` | Gericht plus bis zu fünf Wünsche (Farbe, Budget, Stil, Anlass, Mut) und Freitext, ergibt drei Flaschen mit Begründung |
-| `#winzer`, `#winzer-<id>` | 190 Winzer, filterbar |
+| `#winzer`, `#winzer-<id>` | 590 Winzer, filterbar |
 | `#weine`, `#wein-<id>` | 681 Weine, filterbar |
 | `#gebiet`, `#app-<id>` | Karte mit 121 Gemeinden, 99 Appellationen |
 | `#jahrgaenge` | 2015 bis 2025 |
@@ -46,7 +46,7 @@ Listen ohne Schlüssel haben eine feste Reihenfolge.
 
 - `wein`: id, Name, Jahrgang (Text, kann leer sein), Winzer, Farbe, Richtpreis in Euro, Inhalt in cl, Appellation, Gebiet, Rang, Rebe
 - `app`: id, `n` Name, `v` Gebiet, `k` Rang, `g` Reben, `p` Profil je Farbe, `o` Gemeinden, `s` Aussprache, `j` Trinkfenster in Jahren nach der Lese [von, bis], `t` Text, `e` Essen, `pc` hat Premiers Crus
-- `winzer`: id, `n` Name, `o` Ort, `m` Michelin (`1` bis `3` Trauben, `A` Auswahl, leer), `t` Text, `s` Sortierbuchstabe
+- `winzer`: id, `n` Name, `o` Ort, `m` Michelin (`1` bis `3` Trauben, `A` Auswahl, leer), `t` Text, `s` Sortierbuchstabe. Einträge aus unabhängigen Quellen haben zusätzlich `v` Gebiet, `q` Quellen als [Titel, Link] und teils `a` belegte Appellationen. Sie dürfen ohne Weine erscheinen
 - `jahre`: Jahr, Note Rot, Note Weiß (je 1 bis 5), Kurzurteil, Text Rot, Text Weiß, Trinkhinweis
 - `gerichte`: id, Name, Suchwörter, passende Farben (beste zuerst), Zielprofil Weiß, Zielprofil Rot, Begründung Weiß, Begründung Rot, Warnhinweis
 - `vergleich`: deutscher Wein, Appellation, Begründung
@@ -79,7 +79,7 @@ Farben: `w` weiß, `r` rot, `o` rosé, `s` Schaumwein. Profil: [Frische, Körper
 - Texte nennen einen „KI-Sommelier“, obwohl öffentlich keine KI läuft.
 - Impressum und Datenschutzerklärung fehlen. Angaben von Charles erfragen, nichts erfinden.
 - Winzertexte, Geschmacksprofile, Aussprache und Trinkfenster sind fachlich ungeprüft. Nicht als geprüft darstellen.
-- 92 von 190 Winzern haben keinen Text, 27 keinen Ort. Chablis (20), Côte Chalonnaise (24) und Mâconnais (28 Weine) sind dünn vertreten.
+- Von 590 Winzern haben 98 einen Text und 190 erfasste Weine, bei 29 fehlt der Ort. Die übrigen kamen am 23. Dezember 2026 aus unabhängigen Quellen dazu, die je Eintrag genannt sind.
 - Keine Auszeichnungen, Preise oder Fakten über Winzer erfinden. Neue Fakten mit Quelle in `seite/daten/quellen.json`.
 - Verkauf ist nicht vorgesehen. GitHub Pages erlaubt keinen Onlineshop.
 
