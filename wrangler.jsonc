@@ -2,5 +2,10 @@
   // Hosting bei Cloudflare Workers. Der Name muss mit dem Projektnamen bei Cloudflare übereinstimmen.
   "name": "meinburgund",
   "compatibility_date": "2026-12-23",
-  "assets": { "directory": "./seite" },
+  // tor.js fragt vor jeder Datei nach dem Passwort. "run_worker_first" nie entfernen, sonst ist die Seite offen.
+  "main": "tor.js",
+  // Vorschau-Adressen für Zwischenstände bleiben aus.
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./seite", "binding": "ASSETS", "run_worker_first": true },
 }
